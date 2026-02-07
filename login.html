@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Login to Only Us ❤️</title>
+<style>
+  body {
+    margin: 0; font-family: 'Segoe UI', sans-serif; background: #ff9a9e; color: white;
+    display: flex; justify-content: center; align-items: center; height: 100vh;
+    overflow: hidden;
+  }
+  #login-screen {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 300px;
+  }
+  input {
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.1em;
+  }
+  button {
+    width: 95%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    background: #ff6f61;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #ff4b3e;
+  }
+  #error-msg {
+    color: #ffdddd;
+    margin-top: 10px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <h2>Login to see our secret site ❤️</h2>
+  <input type="text" id="username" placeholder="Username" autocomplete="off" />
+  <input type="password" id="password" placeholder="Password" autocomplete="off" />
+  <button onclick="login()">Enter</button>
+  <div id="error-msg">Wrong username or password!</div>
+</div>
+
+<script>
+const VALID_USERNAME = "loveuser";
+const VALID_PASSWORD = "ourLove2126";
+
+function login() {
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  const errorMsg = document.getElementById('error-msg');
+
+  if(user === VALID_USERNAME && pass === VALID_PASSWORD) {
+    errorMsg.style.display = 'none';
+    // Записваме маркер, че сме логнати
+    localStorage.setItem('loggedIn', 'true');
+    // Пренасочваме към сайта
+    window.location.href = 'index.html';
+  } else {
+    errorMsg.style.display = 'block';
+  }
+}
+
+// Ако вече сме влезли, да не ни показва login, а да ни пренасочи направо към index.html
+window.onload = () => {
+  if(localStorage.getItem('loggedIn') === 'true') {
+    window.location.href = 'index.html';
+  }
+}
+</script>
+
+</body>
+</html>

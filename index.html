@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Only Us ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffb347);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 3em;
+}
+
+h2 {
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 40px 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+button {
+    background: #ff6f61;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #ff4b3e;
+}
+
+#countdown-container {
+    font-size: 2em;
+    background: rgba(255, 111, 97, 0.85);
+    padding: 25px 50px;
+    border-radius: 40px;
+    max-width: 500px;
+    margin: 50px auto 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    user-select: none;
+}
+
+#hearts-background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+    background: transparent;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff6f61;
+    opacity: 0.8;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="hearts-background"></div>
+
+<div class="container">
+
+    <img src="photo1.jpg" class="fade-in" alt="Us as kids" />
+
+    <h1>Hello, my love ❤️</h1>
+    <h2>This little website is just for you</h2>
+
+    <div id="countdown-container">
+        <div id="countdown"></div>
+    </div>
+
+    <button id="music-toggle">Play Music 🎶</button>
+
+    <div class="card">
+        <p>Almost <strong>9 months</strong> together.<br />
+        Sometimes separated by distance,<br />
+        but never by feelings.</p>
+
+        <button onclick="alert('You are my favorite surprise 💕')">Surprise ❤️</button>
+    </div>
+
+    <div class="card">
+        <p>Thank you for every message,<br />
+        every call,<br />
+        every moment that makes the distance feel smaller.</p>
+    </div>
+
+    <img src="photo3.jpg" class="slide-up" alt="You are my peace" />
+
+    <div class="card">
+        <p><strong>You are my peace.</strong></p>
+    </div>
+
+    <div class="card">
+        <p>Until distance becomes just a memory,<br />
+        I choose you.<br />
+        Every single day.</p>
+    </div>
+
+    <img src="photo2.jpg" class="pulse" alt="Love" />
+
+    <div class="card">
+        <p style="font-size: 1.4em;">
+            No matter where we are,<br />
+            my heart knows exactly where it belongs.
+        </p>
+        <p style="font-size: 2em;"><strong>I love you ❤️</strong></p>
+    </div>
+
+    <button onclick="logout()" style="background:#ff4b3e; margin-top:40px;">Logout</button>
+</div>
+
+<!-- Hidden YouTube player container -->
+<div id="player" style="display:none;"></div>
+
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+window.onload = function() {
+  if(localStorage.getItem('loggedIn') !== 'true') {
+    window.location.href = 'login.html';
+  }
+}
+
+let player;
+let musicPlaying = false;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: 'MtlfQyzvqMQ',
+        playerVars: {
+            'autoplay': 0,
+            'controls': 0,
+            'loop': 1,
+            'playlist': 'MtlfQyzvqMQ',
+            'rel': 0,
+            'mute': 0
+        },
+        events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange
+        }
+    });
+}
+
+function onPlayerReady(event) {}
+
+function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.ENDED) {
+        player.playVideo();
+    }
+}
+
+const musicToggleBtn = document.getElementById('music-toggle');
+musicToggleBtn.addEventListener('click', () => {
+    if (!musicPlaying) {
+        player.playVideo();
+        musicToggleBtn.textContent = "Pause Music ⏸️";
+        musicPlaying = true;
+    } else {
+        player.pauseVideo();
+        musicToggleBtn.textContent = "Play Music 🎶";
+        musicPlaying = false;
+    }
+});
+
+function updateCountdown() {
+    const startDate = new Date('2025-05-16T00:00:00');
+    const now = new Date();
+    const diff = now - startDate;
+
+    if (diff < 0) {
+        document.getElementById('countdown').innerText = "Our journey hasn't started yet!";
+        return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('countdown').innerText =
+        `I'm in love with you for: ${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds ❤️`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const heartsContainer = document.getElementById('hearts-background');
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerText = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (4000 + Math.random() * 4000) + 'ms';
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 300);
+
+function logout() {
+  localStorage.removeItem('loggedIn');
+  window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>
